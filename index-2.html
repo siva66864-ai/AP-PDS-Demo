@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paydiya Smart PDS demo</title>
+<meta name="claude:search" content="An interactive product demo of a smart public distribution system for ration shops. Set in Andhra Pradesh, it lets you switch between ten roles such as state officer, mandal officer, warehouse manager, ration shop dealer and citizen assistance to try iris, face and fingerprint authentication, IoT weighing, UPI, AEPS and card payments, warehouse and truck tracking, stock indents, collections and settlement, grievances, live monitoring and role-based access. Navy and teal interface, like a government operations console.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1724);--page:light-dark(#f3f6f9,#0a121c);--ink:light-dark(#13202f,#e6edf3);--mute:light-dark(#566375,#9fb0c2);--line:light-dark(#dce3ea,#24344a);--pl:light-dark(#eef7f5,#132233);--acc:#0f766e;--nv:#0f2236;--ok:light-dark(#0b7a3a,#52c77f);--bad:light-dark(#c4261a,#ff6d5c);--warn:light-dark(#9a5800,#f2aa3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600}h2{font-size:20px}h3{font-size:16px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;font-weight:600}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button.g{border-color:var(--line)}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input,textarea{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--nv);color:#f2f2ee;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px clamp(12px,3vw,28px);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-inline-end:auto}
+.logo i{width:30px;height:30px;background:var(--acc);border-radius:4px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.logo small{display:block;font-weight:400;font-size:13px;color:#b9b9b3}
+.rs{display:flex;align-items:center;gap:8px;font-size:14px}
+.rs select{background:var(--nv);color:#f2f2ee;border-color:#3b5878;width:auto;max-width:240px}
+.who{font-size:13px;color:#b9b9b3}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 64px)}
+#nav{padding:16px 10px;display:flex;flex-direction:column;gap:2px;background:var(--nv)}
+#nav a{color:#cbd6e2;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:15px}
+#nav a:hover{background:#18324d}#nav a.on{background:#1c3d5c;color:#fff;box-shadow:inset 3px 0 0 #2dd4bf}
+#nav .rst{margin-top:auto;padding:14px 12px 0;border-top:1px solid #24405e;color:#9fb0c2;font-size:13px}#nav .rst button{margin-top:8px;border-color:#3b5878;background:transparent;color:#e6edf3;width:100%}
+#main{padding:clamp(14px,3vw,32px);max-width:1280px;width:100%}
+@media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr)}#nav{flex-direction:row;overflow-x:auto;border:0;border-bottom:1px solid var(--line);padding:8px}#nav a{flex:none}#nav .rst{display:none}}
+.vh{margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end}
+.vh h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em}.vh p{margin:0;color:var(--mute);max-width:70ch;flex:1 1 320px}
+.note{font-size:13px;color:var(--mute)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg)}
+.card>h2,.card>h3{margin-bottom:12px}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.k{padding:16px;border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.k b{display:block;font-size:clamp(24px,3vw,32px);font-weight:600;line-height:1.1}
+.k span{font-size:14px;color:var(--mute)}.k small{display:block;font-size:13px;color:var(--ok)}
+.k.hl{background:var(--acc);color:#fff}.k.hl span,.k.hl small{color:#d7f5ef}
+.bar{display:block;height:8px;background:var(--pl);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--ink);border-radius:4px;transition:width .6s}
+.bar.y>i{background:#14b8a6}.bar.r>i{background:var(--bad)}.bar.o>i{background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:600;color:var(--mute);font-size:13px;padding:8px;border-bottom:1.5px solid var(--ink)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+.t{display:inline-block;padding:2px 8px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.t.ok{color:var(--ok)}.t.bad{color:var(--bad)}.t.warn{color:var(--warn)}.t.y{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{margin-inline-start:auto}
+.list{display:grid;gap:0}.li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:7px;background:var(--mute)}.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}.dot.ok{background:var(--ok)}
+.cols{display:flex;align-items:flex-end;gap:4px;height:150px;padding-top:10px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11px;color:var(--mute)}
+.cols div i{display:block;width:100%;background:#2c4a6b;border-radius:3px 3px 0 0;min-height:2px}.cols div.now i{background:#14b8a6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border-color:var(--line)}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.flash{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--nv);color:#fff;padding:12px 18px;border-radius:8px;border-left:6px solid var(--acc);z-index:20;max-width:92vw;font-size:15px}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+form.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}form.f .w{grid-column:1/-1}
+</style>
+<header class="top">
+ <div class="logo"><i>P</i><div>paydiya · Andhra Pradesh Digital PDS<small>Consumer Affairs, Food &amp; Civil Supplies · demo environment</small></div></div>
+ <div class="rs"><label for="role" style="font-weight:500;color:#b9c6d4">Demo role</label><select id="role"></select></div>
+ <div class="who" id="who"></div>
+</header>
+<div class="shell"><nav id="nav" aria-label="Modules"></nav><main id="main"><p class="note">Loading demo…</p></main></div>
+
+<style>
+/* POS terminal */
+.pos{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}@media(max-width:960px){.pos{grid-template-columns:minmax(0,1fr)}}
+.term{background:#1b2a3b;border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.scr{background:var(--bg);border-radius:12px;padding:18px;min-height:520px}
+.term .bez{display:flex;justify-content:space-between;color:#cfcfc9;font-size:12px;padding:2px 6px 10px}
+.steps{display:flex;gap:4px;margin-bottom:16px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.d{background:var(--acc)}.steps i.c{background:#2dd4bf}
+.scan{height:230px;border-radius:12px;background:#0f0f0e;display:grid;place-items:center;position:relative;overflow:hidden;margin:12px 0}
+.scan svg{width:min(240px,70%);height:auto}
+.scan .ln{position:absolute;left:8%;right:8%;height:3px;background:#2dd4bf;box-shadow:0 0 18px #2dd4bf;top:10%;animation:sc 1.1s ease-in-out infinite alternate}
+@keyframes sc{to{top:88%}}
+.scan .lab{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+.scale{background:#0f0f0e;color:#9dff9a;font:600 clamp(40px,7vw,64px)/1 ui-monospace,Menlo,monospace;padding:18px;border-radius:10px;text-align:end;letter-spacing:.04em}
+.scale small{font-size:16px;color:#8a8a84;display:block;text-align:start;font-family:"Hanken Grotesk",sans-serif;letter-spacing:0;font-weight:500}
+.rc{font:14px/1.45 ui-monospace,Menlo,monospace;background:#fffdf4;color:#111;padding:16px;border-radius:4px;max-width:330px;border-top:2px dashed #bbb;border-bottom:2px dashed #bbb}
+.msg{background:#dcf8c6;color:#111;padding:10px 12px;border-radius:10px 10px 10px 2px;font-size:14px;max-width:340px}
+.dev{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.dev:last-child{border:0}
+.qr{background:#fff;padding:10px;border-radius:8px;width:190px}
+.mem{display:flex;gap:10px;align-items:center;padding:10px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;margin-bottom:6px}
+.mem:has(input:checked){border-color:var(--acc);background:var(--pl)}.mem input{width:auto;min-height:0}
+/* phone */
+.ph{width:min(360px,100%);margin-inline:auto;background:var(--nv);border-radius:36px;padding:12px}
+.ph .in{background:var(--bg);border-radius:26px;overflow:hidden;min-height:620px;display:flex;flex-direction:column}
+.ph .hd{background:var(--acc);color:#fff;padding:18px 16px 14px}.ph .hd b{font-size:20px;display:block}
+.ph .bd{padding:14px;flex:1;display:grid;gap:10px;align-content:start}
+.ph .nv{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line)}
+.ph .nv button{border:0;border-radius:0;font-size:12px;padding:0 2px;font-weight:500}.ph .nv button.on{background:var(--acc);color:#fff}
+.tile{background:var(--pl);border-radius:10px;padding:12px}.tile b{font-size:22px;display:block}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);const main=$('#main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const num=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const tm=()=>new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+const rnd=(a,b)=>a+Math.random()*(b-a);const pick=a=>a[Math.floor(Math.random()*a.length)];
+const SAMPLE='<p class="note">Sample data for demonstration. Names, IDs and figures are illustrative.</p>';
+
+const VIEWS=[
+ {id:'overview',n:'Command centre',d:'Andhra Pradesh live picture: households served, authentication, stock cover, collections and grievances across districts and mandals.'},
+ {id:'dealer',n:'Dealer mobile app',d:'The FPS dealer’s companion app: daily sales, stock receipt, indents, commission and help desk.'},
+ {id:'pos',n:'L1 smart ePOS',d:'The ration-shop counter: dealer login, card scan, iris / face / fingerprint authentication, IoT weighing, beneficiary confirmation, cashless payment and receipt.'},
+ {id:'warehouse',n:'Warehouse management',d:'MLS point and buffer godown stock, inbound goods receipts, quality and storage sensors, and dispatch planning to fair price shops.'},
+ {id:'distribution',n:'Distribution & logistics',d:'Release orders and GPS-tracked trucks from godown to FPS, with e-lock seals and weighed acknowledgement at the shop.'},
+ {id:'stock',n:'FPS stock ledger & indents',d:'Live closing balance at every fair price shop, low-stock alerts and automatic replenishment indents.'},
+ {id:'register',n:'Transaction register',d:'Every ration transaction with its authentication mode, weighed quantity, payment and sync status.'},
+ {id:'registry',n:'Ration card registry',d:'Households, members, Aadhaar seeding and mobile linking, scoped to each role.'},
+ {id:'collections',n:'Digital collections & cash',d:'Zero-cash collection across UPI, BHIM Aadhaar Pay and RuPay, automatic reconciliation, escrow settlement and the cash-exception register.'},
+ {id:'monitoring',n:'Monitoring, devices & alerts',d:'Live transaction stream, anomaly detection, device and biometric health, and the offline sync queue.'},
+ {id:'grievances',n:'Grievances',d:'Complaints from the 1967 helpline, WhatsApp, app and ePOS, with SLA timers and three-level escalation.'},
+ {id:'citizen',n:'Citizen services',d:'What a beneficiary (or the citizen assistance desk on their behalf) sees: entitlement, collection history, shop stock and receipts.'},
+ {id:'access',n:'Roles, permissions & audit',d:'Role-based access control, security controls and a tamper-evident audit trail of every action.'}
+];
+const ALL=VIEWS.map(v=>v.id);
+const ROLES={
+ state:{n:'State officer',who:'Civil Supplies Dept · Andhra Pradesh',v:['overview','warehouse','distribution','stock','register','registry','collections','monitoring','grievances','access']},
+ dso:{n:'District officer',who:'NTR district',v:['overview','distribution','stock','register','registry','collections','monitoring','grievances']},
+ mandal:{n:'Mandal officer',who:'Vijayawada Rural mandal',v:['overview','stock','register','registry','monitoring','grievances']},
+ wh:{n:'Warehouse manager',who:'Vijayawada MLS point',v:['warehouse','distribution','stock']},
+ trans:{n:'Distribution / transport officer',who:'NTR transport cell',v:['distribution','warehouse','stock']},
+ dealer:{n:'FPS dealer / operator',who:'FPS-001 · K. Srinivasa Rao',v:['dealer','pos','distribution','stock','register','registry','collections','grievances']},
+ fin:{n:'Finance officer',who:'Escrow & settlement desk',v:['collections','register','overview']},
+ griev:{n:'Grievance officer',who:'District grievance cell',v:['grievances','citizen','registry','register']},
+ cit:{n:'Citizen assistance',who:'1967 helpdesk',v:['citizen','grievances','registry']},
+ admin:{n:'System administrator',who:'Paydiya platform ops',v:ALL}
+};
+const ACTP={dispatch:['admin','wh','trans'],grn:['admin','wh'],ack:['admin','dealer','wh','trans'],indent:['admin','dealer','dso','mandal','wh'],autoindent:['admin','state','dso'],settle:['admin','fin'],cashok:['admin','fin','dso'],esc:['admin','state','dso','griev'],res:['admin','dso','mandal','griev'],assign:['admin','state','dso','mandal'],sync:['admin','dso','dealer'],lodge:['admin','state','dso','mandal','dealer','griev','cit']};
+const can=a=>!ACTP[a]||ACTP[a].includes(role);
+const B=(act,label,arg='',cls='')=>`<button class="${cls}" data-act="${act}" data-arg="${esc(arg)}" ${can(act)?'':'disabled title="Not permitted for your role"'}>${label}</button>`;
+const bar=(p,c='')=>`<i class="bar ${c}"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></i>`;
+const kpi=(l,v,s='',c='')=>`<div class="k ${c}"><b>${v}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+const tag=(t,c)=>`<span class="t ${c}">${t}</span>`;
+
+/* ---------- data ---------- */
+const C={rice:{n:'Rice',u:'kg',p:0,w:1},wheat:{n:'Wheat',u:'kg',p:0,w:1},sugar:{n:'Sugar',u:'kg',p:13.5,w:1},dal:{n:'Toor dal',u:'kg',p:67,w:1},oil:{n:'Palm oil',u:'pkt',p:95,w:0}};
+const CK=Object.keys(C);
+const S={
+ shops:[
+  {id:'FPS-001',n:'Vijayawada Rural',d:'NTR',dealer:'K. Srinivasa Rao',cards:812,served:318,st:{rice:1840,wheat:620,sugar:96,dal:140,oil:118},daily:{rice:260,wheat:90,sugar:14,dal:22,oil:18},on:1,bat:78,iris:1,scale:1,prn:1,sync:'1 min',q:0},
+  {id:'FPS-002',n:'Mylavaram',d:'NTR',dealer:'S. Lakshmi',cards:640,served:251,st:{rice:410,wheat:150,sugar:22,dal:31,oil:40},daily:{rice:210,wheat:70,sugar:11,dal:18,oil:14},on:1,bat:64,iris:1,scale:1,prn:1,sync:'2 min',q:0},
+  {id:'FPS-003',n:'Guntur East',d:'Guntur',dealer:'M. Venkat Reddy',cards:930,served:402,st:{rice:2210,wheat:700,sugar:120,dal:160,oil:130},daily:{rice:300,wheat:100,sugar:16,dal:25,oil:20},on:0,bat:41,iris:1,scale:1,prn:1,sync:'38 min',q:23},
+  {id:'FPS-004',n:'Gannavaram',d:'Krishna',dealer:'Sk. Basha',cards:705,served:280,st:{rice:1500,wheat:300,sugar:60,dal:12,oil:70},daily:{rice:230,wheat:80,sugar:12,dal:20,oil:15},on:1,bat:90,iris:0,scale:1,prn:1,sync:'1 min',q:0},
+  {id:'FPS-005',n:'Tenali',d:'Guntur',dealer:'P. Ramana',cards:560,served:199,st:{rice:1320,wheat:510,sugar:70,dal:96,oil:80},daily:{rice:180,wheat:60,sugar:9,dal:14,oil:12},on:1,bat:55,iris:1,scale:0,prn:1,sync:'3 min',q:0},
+  {id:'FPS-006',n:'Machilipatnam',d:'Krishna',dealer:'V. Durga Prasad',cards:880,served:377,st:{rice:2600,wheat:880,sugar:140,dal:190,oil:150},daily:{rice:290,wheat:95,sugar:15,dal:24,oil:19},on:1,bat:83,iris:1,scale:1,prn:0,sync:'1 min',q:0}
+ ],
+ godowns:[
+  {id:'WH-VJA',n:'Vijayawada MLS point',ty:'State warehouse',cap:5000,st:{rice:2140,wheat:610,sugar:88,dal:120},oil:5400,t:29.4,h:61,m:12.1,fifo:38},
+  {id:'WH-GNT',n:'Guntur MLS point',ty:'State warehouse',cap:4000,st:{rice:1520,wheat:480,sugar:64,dal:70},oil:3900,t:31.8,h:72,m:13.6,fifo:61},
+  {id:'WH-KRI',n:'Krishna buffer godown',ty:'CWC / FCI depot',cap:12000,st:{rice:7800,wheat:2900,sugar:210,dal:260},oil:9800,t:28.1,h:58,m:11.8,fifo:24}
+ ],
+ grn:[{id:'GRN-88214',src:'FCI rake R-447',to:'WH-KRI',c:'rice',q:2600,qc:'Moisture 12.4% · pass',s:'Awaiting'},{id:'GRN-88215',src:'Supplier truck (dal)',to:'WH-VJA',c:'dal',q:40,qc:'Sample sent to lab',s:'Awaiting'},{id:'GRN-88209',src:'FCI rake R-441',to:'WH-GNT',c:'wheat',q:900,qc:'Moisture 11.9% · pass',s:'Accepted'}],
+ trucks:[
+  {id:'TRK-07',from:'WH-VJA',to:'FPS-002',load:{rice:2000,sugar:100},p:64,st:'In transit',seal:'E-lock sealed',dev:0,drv:'V. Rao'},
+  {id:'TRK-11',from:'WH-GNT',to:'FPS-003',load:{rice:1500,wheat:500},p:100,st:'Arrived',seal:'E-lock sealed',dev:0,drv:'H. Patil'},
+  {id:'TRK-15',from:'WH-KRI',to:'FPS-004',load:{dal:200,wheat:600},p:38,st:'In transit',seal:'E-lock sealed',dev:1,drv:'N. Khan'},
+  {id:'TRK-02',from:'WH-VJA',to:'FPS-001',load:{rice:1800},p:100,st:'Acknowledged',seal:'Opened at FPS',dev:0,drv:'J. Thomas',rcv:'1,797 kg of 1,800 kg (−0.17%)'}
+ ],
+ indents:[{id:'IND-3310',shop:'FPS-004',c:'dal',q:200,s:'Dispatched',by:'Auto'},{id:'IND-3312',shop:'FPS-002',c:'rice',q:2000,s:'Dispatched',by:'Auto'}],
+ griev:[
+  {id:'GRV-24117',ch:'1967 helpline',cat:'Short weight',shop:'FPS-003',card:'RC-3311-0425',txt:'Received less dal than shown on receipt.',age:52,lvl:1,s:'Open'},
+  {id:'GRV-24121',ch:'WhatsApp',cat:'Shop closed in working hours',shop:'FPS-005',card:'RC-1872-6650',txt:'Shop shut at 11 am on Tuesday.',age:30,lvl:1,s:'Open'},
+  {id:'GRV-24098',ch:'POS kiosk',cat:'Authentication failure',shop:'FPS-004',card:'RC-5520-1194',txt:'Fingerprint failing for my mother, iris scanner not working.',age:80,lvl:2,s:'Escalated'},
+  {id:'GRV-24130',ch:'Dealer app',cat:'Short supply from godown',shop:'FPS-002',card:'—',txt:'Indent raised 3 days ago, stock not yet received.',age:8,lvl:1,s:'Open'},
+  {id:'GRV-24076',ch:'App',cat:'Payment debited twice',shop:'FPS-006',card:'RC-9001-7731',txt:'UPI debited twice for one purchase.',age:120,lvl:1,s:'Resolved'}
+ ],
+ sel:'GRV-24117',
+ alerts:[
+  {sv:'bad',t:'Route deviation: TRK-15 left the approved route by 4.2 km',m:'Distribution · GPS'},
+  {sv:'bad',t:'FPS-003 offline for 38 min · 23 transactions queued on device',m:'Monitoring · network'},
+  {sv:'warn',t:'FPS-004 iris scanner disconnected · fingerprint-only fallback',m:'Device health'},
+  {sv:'warn',t:'FPS-002 rice cover below 2 days',m:'Stock · auto-indent raised'},
+  {sv:'warn',t:'WH-GNT humidity 72% · above 65% storage limit',m:'Warehouse sensors'},
+  {sv:'ok',t:'Settlement batch STL-1206 credited to escrow',m:'Collections'}
+ ],
+ col:{upi:186420,aeps:94310,card:21870,cash:1450},
+ settle:[{id:'STL-1206',amt:241380,s:'Credited',t:'14:00'},{id:'STL-1207',amt:60720,s:'Pending',t:'Next: 18:00'}],
+ cashx:[{shop:'FPS-003',amt:960,why:'Offline · AEPS bank switch down',s:'Deposit pending'},{shop:'FPS-005',amt:490,why:'Beneficiary without card/phone, biometric bank-link failed',s:'Deposit verified'}],
+ live:[],
+ hours:[0,0,212,388,512,497,430,301,346,420,465,390,180,0],
+ audit:[
+  {t:'16:58',u:'wh · Vijayawada MLS point',a:'Created dispatch TRK-07 → FPS-002',ip:'10.4.2.18'},
+  {t:'16:41',u:'dealer · FPS-001',a:'Acknowledged TRK-02 · scale reading 1,797 kg',ip:'POS-001'},
+  {t:'16:12',u:'fin · settlement desk',a:'Ran settlement STL-1206',ip:'10.1.0.7'},
+  {t:'15:55',u:'insp · vigilance',a:'Viewed beneficiary RC-3311-0425 (masked)',ip:'10.1.3.44'},
+  {t:'15:20',u:'admin · HQ',a:'Changed auto-indent threshold 4 → 5 days',ip:'10.1.0.2'}
+ ]
+};
+const shop=id=>S.shops.find(s=>s.id===id);
+const cover=s=>Math.min(...['rice','wheat','sugar','dal'].map(c=>s.st[c]/s.daily[c]));
+const loadTxt=l=>Object.entries(l).map(([c,q])=>`${C[c].n} ${num(q)} ${C[c].u}`).join(', ');
+const log=a=>S.audit.unshift({t:tm(),u:`${role} · ${ROLES[role].who}`,a,ip:role==='dealer'?'POS-001':'10.1.0.'+Math.floor(rnd(2,60))});
+const flash=t=>{const d=document.createElement('div');d.className='flash';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3200)};
+
+let role='state',view='overview';
+const P={idm:'num',step:0,mem:0,auth:'iris',scan:0,ok:null,fail:0,take:{rice:1,wheat:1,sugar:1,dal:1,oil:1},w:{},wi:0,weighing:0,pay:'upi',paid:null,offline:0,rid:null,payBusy:0};
+const CARD={no:'RC-2847-1190',ty:'PHH (priority household)',fps:'FPS-001',mem:[['Lakshmi Devi','Head of family','67'],['Ramesh','Son','41'],['Sita','Daughter-in-law','38'],['Kiran','Grandson','19']],ent:{rice:15,wheat:5,sugar:1,dal:2,oil:1}};
+const D={tab:'home'};
+
+/* ---------- views ---------- */
+const R={};
+R.overview=()=>{
+ const sv=S.shops.reduce((a,s)=>a+s.served,0),cards=S.shops.reduce((a,s)=>a+s.cards,0);
+ const tot=Object.values(S.col).reduce((a,b)=>a+b,0),dig=(1-S.col.cash/tot)*100;
+ const on=S.shops.filter(s=>s.on).length,q=S.shops.reduce((a,s)=>a+s.q,0);
+ const open=S.griev.filter(g=>g.s!=='Resolved').length;
+ const mx=Math.max(...S.hours);const hr=new Date().getHours();
+ const dist=['NTR','Guntur','Krishna'].map(d=>{const ss=S.shops.filter(s=>s.d===d);const c=ss.reduce((a,s)=>a+s.cards,0),v=ss.reduce((a,s)=>a+s.served,0);return{d,c,v,cov:Math.min(...ss.map(cover)),g:S.griev.filter(g=>g.s!=='Resolved'&&ss.some(s=>s.id===g.shop)).length}});
+ return `<div class="ks">${kpi('Cards served today',num(sv),`${Math.round(sv/cards*100)}% of ${num(cards)} cards`,'hl')}${kpi('Biometric auth success','98.6%','Iris rescued 41 fingerprint failures')}${kpi('Digital collection',dig.toFixed(1)+'%',inr(tot)+' collected')}${kpi('Shops online',`${on}/${S.shops.length}`,q?`${q} txns in offline queue`:'All synced')}${kpi('Open grievances',open,'1 past SLA')}</div>
+ <div class="grid g2" style="align-items:start">
+  <div class="card"><h2>Transactions by hour</h2><div class="cols">${S.hours.map((v,i)=>`<div class="${i+7===hr?'now':''}"><i style="height:${v/mx*100}%"></i>${i+7}</div>`).join('')}</div><p class="note">Hours 7 to 20 · highlighted bar is the current hour</p></div>
+  <div class="card"><h2>Alerts needing action</h2><div class="list">${S.alerts.map(a=>`<div class="li"><span class="dot ${a.sv}"></span><div>${esc(a.t)}<div class="note">${esc(a.m)}</div></div></div>`).join('')}</div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Districts</h2><div class="scroll"><table class="stack"><thead><tr><th>District</th><th class="n">Cards</th><th class="n">Served today</th><th>Progress</th><th class="n">Min. stock cover</th><th class="n">Open grievances</th></tr></thead><tbody>${dist.map(r=>`<tr><td><b>${r.d}</b></td><td class="n">${num(r.c)}</td><td class="n">${num(r.v)}</td><td style="width:22%">${bar(r.v/r.c*100)}</td><td class="n">${r.cov<3?tag(r.cov.toFixed(1)+' days','bad'):r.cov.toFixed(1)+' days'}</td><td class="n">${r.g}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="grid g3" style="margin-top:16px">${[['How leakage is closed','Iris + fingerprint confirm the right person; the IoT scale writes the weight so the dealer cannot type it; godown-to-shop stock is weighed on receipt; every rupee is collected digitally and settled to escrow.'],['Who sees what','Ten roles, each with its own menu and data scope. Use “Demo role” at the top to switch and watch the modules change.'],['Works offline','Rural POS terminals queue transactions on-device and sync automatically when the network returns.']].map(([h,t])=>`<div class="card"><h3>${h}</h3><p style="margin:0">${t}</p></div>`).join('')}</div>${SAMPLE}`;
+};
+
+/* POS */
+const total=()=>CK.filter(c=>P.take[c]).reduce((a,c)=>a+CARD.ent[c]*C[c].p,0);
+const STEPS=['Dealer login','Card','Authenticate','Entitlement','Weigh','Beneficiary confirms','Pay','Receipt'];
+const eyeSvg=`<svg viewBox="0 0 200 120"><path d="M10 60Q100-10 190 60Q100 130 10 60Z" fill="none" stroke="#2dd4bf" stroke-width="3"/><circle cx="100" cy="60" r="34" fill="none" stroke="#9a9a94" stroke-width="2"/>${Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2;return `<line x1="${100+16*Math.cos(a)}" y1="${60+16*Math.sin(a)}" x2="${100+32*Math.cos(a)}" y2="${60+32*Math.sin(a)}" stroke="#6f6f6a"/>`}).join('')}<circle cx="100" cy="60" r="14" fill="#2dd4bf"/><circle cx="106" cy="54" r="4" fill="#0f0f0e"/></svg>`;
+const faceSvg=`<svg viewBox="0 0 200 220"><ellipse cx="100" cy="110" rx="70" ry="92" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="8 6"/>${[[70,90],[130,90],[100,120],[78,158],[100,165],[122,158],[60,120],[140,120],[100,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#2dd4bf"/>`).join('')}<path d="M70 90L100 120L130 90M60 120L78 158L100 165L122 158L140 120M100 60L70 90M100 60L130 90M100 120L100 165" stroke="#2dd4bf" stroke-opacity=".45" fill="none"/></svg>`;
+const fpSvg=`<svg viewBox="0 0 200 200">${[20,32,44,56,68,80].map(r=>`<path d="M${100-r} 120a${r} ${r*1.1} 0 0 1 ${2*r} 0" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-dasharray="${r*2} 9"/>`).join('')}</svg>`;
+const qr=seed=>{let s=seed,cells='';const r=()=>(s=(s*9301+49297)%233280)/233280;const N=29;const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20))continue;if(r()>.5)cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+ return `<svg viewBox="-1 -1 31 31" style="width:100%;display:block" shape-rendering="crispEdges"><rect x="-1" y="-1" width="31" height="31" fill="#fff"/>${cells}${fin(0,0)}${fin(22,0)}${fin(0,22)}</svg>`};
+
+const posScreen=()=>{
+ const m=CARD.mem[P.mem];
+ if(P.step===0)return `<h2>Dealer login</h2><p class="note">FPS-001 · POS-001 · geo-fenced to the shop location</p><div class="scan">${eyeSvg}${P.scan?'<i class="ln"></i>':''}<span class="lab">${P.scan?'Verifying dealer IRIS…':'Dealer looks into the IRIS scanner to open the day’s session'}</span></div><div class="row"><button class="p" data-act="dlogin" ${P.scan?'disabled':''}>Log in with dealer IRIS</button><span class="note">Opening time ${tm()} is recorded as attendance.</span></div>`;
+ if(P.step===1)return `<h2>Identify the household</h2><div class="tabs" style="margin-top:12px">${[['num','Ration card number'],['qr','QR / barcode'],['smart','Smart card']].map(([k,n])=>`<button class="${P.idm===k?'on':''}" data-act="idm" data-arg="${k}">${n}</button>`).join('')}</div>${P.idm==='num'?`<div class="row" style="margin:12px 0"><input id="cardno" value="${CARD.no}" aria-label="Ration card number" style="flex:1 1 200px"><button class="p" data-act="fetch">Search card</button></div>`:`<div class="row" style="margin:12px 0"><button class="p" data-act="fetch">${P.idm==='qr'?'Scan QR on ration card':'Read smart card'}</button><span class="note">Simulated reader</span></div>`}
+  ${P.fetched?`<p><b>${CARD.no}</b> · ${CARD.ty} · ${CARD.mem.length} members · linked to ${CARD.fps}</p><p class="note">Any listed member can collect. Choose who is at the counter:</p>${CARD.mem.map((x,i)=>`<label class="mem"><input type="radio" name="mem" value="${i}" ${i===P.mem?'checked':''}> <span><b>${x[0]}</b> · ${x[1]} · ${x[2]} yrs</span></label>`).join('')}<div class="row" style="margin-top:12px"><button class="p" data-act="tostep" data-arg="2">Authenticate member</button></div>`:''}`;
+ if(P.step===2){
+  const svg=({iris:eyeSvg,face:faceSvg,fp:fpSvg}[P.auth]||fpSvg);
+  const lab={iris:'Look into the iris scanner · both eyes',face:'Hold still · blink once for liveness',fp:'Place right thumb on the sensor'}[P.auth]||'';
+  return `<h2>Authenticate ${esc(m[0])}</h2><div class="tabs" style="margin-top:12px">${[['iris','IRIS scan'],['face','Face scan'],['fp','Fingerprint']].map(([k,n])=>`<button class="${P.auth===k?'on':''}" data-act="auth" data-arg="${k}">${n}</button>`).join('')}</div>
+  <div class="scan">${svg}${P.scan?'<i class="ln"></i>':''}<span class="lab">${P.scan?'Scanning… matching with Aadhaar (UIDAI) via AUA':lab}</span></div>
+  ${P.ok===false?`<p style="color:var(--bad);font-weight:600">Fingerprint not matched (worn ridges, score 0.41). Switch to IRIS — recommended for seniors and manual workers.</p>`:''}
+  ${P.ok?`<p style="color:var(--ok);font-weight:600">Matched · ${{iris:'IRIS',face:'Face + liveness',fp:'Fingerprint',otp:'OTP to registered mobile'}[P.auth]} · score ${P.score} · auth ref ${P.aref}${P.offline?' · stored for re-verification on sync':''}</p><button class="p" data-act="tostep" data-arg="3">Show entitlement</button>`:`<div class="row"><button class="p" data-act="scan" ${P.scan?'disabled':''}>Start ${P.auth==='fp'?'fingerprint':P.auth==='face'?'face':'IRIS'} scan</button>${P.auth==='fp'?`<button class="g" data-act="scanfail" ${P.scan?'disabled':''}>Simulate failed thumb</button>`:''}</div>${P.ok===false?`<p class="note" style="margin-top:12px">All biometrics failing? <button class="g" data-act="otp">Authorised alternative: OTP to registered mobile</button></p>`:''}`}`;
+ }
+ if(P.step===3)return `<h2>Entitlement · December</h2><p class="note">${CARD.ty} · ${CARD.mem.length} members · ${esc(m[0])} authenticated</p><div class="scroll"><table><thead><tr><th>Take</th><th>Item</th><th class="n">Entitled</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${CK.map(c=>`<tr><td><input type="checkbox" data-take="${c}" ${P.take[c]?'checked':''} style="width:22px;min-height:22px" aria-label="Take ${C[c].n}"></td><td>${C[c].n}</td><td class="n">${CARD.ent[c]} ${C[c].u}</td><td class="n">${C[c].p?inr(C[c].p):'Free (NFSA)'}</td><td class="n">${inr(CARD.ent[c]*C[c].p)}</td></tr>`).join('')}<tr><td></td><td colspan="3"><b>Payable</b></td><td class="n"><b id="tot">${inr(total())}</b></td></tr></tbody></table></div><div class="row" style="margin-top:14px"><button class="p" data-act="tostep" data-arg="4">Start weighing</button></div>`;
+ if(P.step===4){
+  const items=CK.filter(c=>P.take[c]);const c=items[P.wi];const done=P.wi>=items.length;
+  return `<h2>IoT weighing</h2><p class="note">Bluetooth scale SC-001 · weight is written by the scale; manual entry is locked.</p>
+  <div class="scroll"><table><thead><tr><th>Item</th><th class="n">Due</th><th class="n">Scale reading</th><th>Status</th></tr></thead><tbody>${items.map((k,i)=>{const w=P.w[k];return `<tr style="${i===P.wi?'background:var(--pl)':''}"><td>${C[k].n}</td><td class="n">${CARD.ent[k]} ${C[k].u}</td><td class="n">${w?num(w.v)+' '+C[k].u:'—'}</td><td>${w?(w.ok?tag('OK','ok'):tag('Short','bad')):i===P.wi?tag('On scale','y'):''}</td></tr>`}).join('')}</tbody></table></div>
+  ${done?`<div class="row" style="margin-top:14px"><button class="p" data-act="tostep" data-arg="5">Show to beneficiary for confirmation</button></div>`:
+  C[c].w?`<div class="scale" style="margin-top:12px"><small>${C[c].n} · due ${CARD.ent[c]}.000 kg</small><span id="sc">${P.w[c]?P.w[c].v.toFixed(3):'0.000'}</span> kg</div>${P.w[c]&&!P.w[c].ok?`<p style="color:var(--bad);font-weight:600">Short by ${(CARD.ent[c]-P.w[c].v).toFixed(3)} kg. Top up and re-weigh — this event is logged to vigilance.</p>`:''}<div class="row" style="margin-top:12px"><button class="p" data-act="place" ${P.weighing?'disabled':''}>${P.w[c]?'Re-weigh':'Place bag on scale'}</button><button class="g" data-act="place" data-arg="short" ${P.weighing?'disabled':''}>Simulate short weight</button></div>`:
+  `<div class="card" style="margin-top:12px">${C[c].n} is sold in sealed 1 L packets — scan the barcode instead of weighing.</div><div class="row" style="margin-top:12px"><button class="p" data-act="pkt">Scan packet barcode</button></div>`}`;
+ }
+ if(P.step===5){const items=CK.filter(c=>P.take[c]);return `<h2>Beneficiary confirms</h2><p class="note">Customer-facing display + voice prompt in Telugu</p><div class="card" style="background:var(--pl);margin:12px 0"><table><tbody>${items.map(c=>`<tr><td>${C[c].n}</td><td class="n"><b>${P.w[c]?P.w[c].v.toFixed(3):CARD.ent[c]} ${C[c].u}</b></td></tr>`).join('')}<tr><td>Payable</td><td class="n"><b>${inr(total())}</b></td></tr></tbody></table></div><p>${esc(m[0])} checks the quantities and taps confirm on the customer display.</p><div class="row"><button class="p" data-act="tostep" data-arg="6">${total()?'Confirmed · collect '+inr(total()):'Confirmed · issue ration'}</button><button class="g" data-act="dispute">Beneficiary disputes · re-weigh</button></div>`}
+ if(P.step===6){
+  const t=total();
+  if(P.paid)return '';
+  const off=P.offline;
+  const body={upi:`<div class="row" style="align-items:flex-start;gap:18px"><div class="qr">${qr(P.seed)}<div style="color:#111;font-size:12px;text-align:center;margin-top:4px">Demo QR · not payable</div></div><div style="flex:1 1 180px"><p style="margin-top:0">Dynamic QR for <b>${inr(t)}</b>, valid for this transaction only.</p><p class="note">Payee: Civil Supplies escrow via Paydiya PG<br>Ref ${P.rid}<br>Any UPI app: PhonePe, Google Pay, Paytm, BHIM</p><button class="p" data-act="paid" ${off?'disabled':''}>Simulate payment received</button></div></div>`,
+  aeps:`<p style="margin-top:0">For beneficiaries without a smartphone — pay from the Aadhaar-linked bank account (pension / DBT account) with biometric.</p><form class="f"><label>Aadhaar<input value="XXXX XXXX 4417" readonly></label><label>Bank<select id="bank"><option>State Bank of India</option><option>India Post Payments Bank</option><option>Bank of Baroda</option><option>Canara Bank</option></select></label></form><div class="row" style="margin-top:12px"><button class="p" data-act="paid" data-arg="aeps" ${off?'disabled':''}>Authenticate with IRIS &amp; debit ${inr(t)}</button></div>`,
+  card:`<div class="scan" style="height:160px"><svg viewBox="0 0 200 120" style="width:170px"><rect x="20" y="15" width="160" height="96" rx="10" fill="none" stroke="#2dd4bf" stroke-width="3"/><rect x="38" y="46" width="26" height="20" rx="3" fill="#2dd4bf"/><path d="M140 40a20 20 0 0 1 0 30M150 32a32 32 0 0 1 0 46" stroke="#2dd4bf" fill="none" stroke-width="3"/></svg><span class="lab">Tap RuPay / debit card or insert for PIN</span></div><button class="p" data-act="paid" data-arg="card">Simulate card tap · ${inr(t)}</button>${off?'<p class="note">Offline: card approved under offline EMV limit, settles on sync.</p>':''}`}[P.pay];
+  return `<h2>Collect ${inr(t)}</h2><p class="note">100% cashless. Pick how ${esc(m[0])} will pay.</p><div class="tabs" style="margin-top:12px">${[['upi','UPI QR'],['aeps','AEPS / Aadhaar Pay'],['card','RuPay tap']].map(([k,n])=>`<button class="${P.pay===k?'on':''}" data-act="pay" data-arg="${k}">${n}</button>`).join('')}</div>${off&&P.pay!=='card'?'<p style="color:var(--warn);font-weight:600">Network is offline — UPI and AEPS need connectivity. Use card, or wait for network.</p>':''}${body}`;
+ }
+ if(P.step===7){
+  const items=CK.filter(c=>P.take[c]);
+  return `<h2>Done · receipt printed</h2><div class="grid g2" style="margin-top:12px"><div class="rc">PAYDIYA · AP DIGITAL PDS<br>${CARD.fps} · Vijayawada Rural<br>Dealer: K. Srinivasa Rao<br>${new Date().toLocaleString('en-IN')}<br>--------------------------------<br>Card ${CARD.no}<br>Collected by: ${esc(m[0])}<br>Auth: ${P.auth.toUpperCase()} ref ${P.aref}<br>--------------------------------<br>${items.map(c=>`${C[c].n.padEnd(10,' ')} ${(P.w[c]?P.w[c].v.toFixed(3):CARD.ent[c]+'').padStart(7,' ')} ${C[c].u} ${inr(CARD.ent[c]*C[c].p)}`).join('<br>')}<br>--------------------------------<br>TOTAL PAID ${inr(total())}<br>Mode: ${P.paid?P.paid.mode:'—'} · RRN ${P.paid?P.paid.rrn:'—'}<br>${P.offline?'*** QUEUED · SYNC PENDING ***<br>':''}Grievance: call 1967</div>
+  <div><p class="note">SMS + WhatsApp to registered mobile ••••••3021</p><div class="msg">PDS ${CARD.fps}: ${items.map(c=>`${C[c].n} ${P.w[c]?P.w[c].v.toFixed(2):CARD.ent[c]}${C[c].u}`).join(', ')} issued to ${esc(m[0])} on card ${CARD.no.slice(-4)}. Paid ${inr(total())} via ${P.paid?P.paid.mode:'—'}. Not correct? Reply HELP or call 1967.</div>
+  <p>${P.offline?tag('Saved to offline queue','warn')+' Syncs automatically when network returns.':tag('Synced to cloud','ok')+' Stock, collections and audit updated.'}</p><button class="p" data-act="next">Next beneficiary</button></div></div>`;
+ }
+};
+R.pos=()=>{const s=shop('FPS-001');return `<div class="pos"><div class="term"><div class="bez"><span>Smart POS · FPS-001</span><span>${P.offline?'● Offline':'4G ●●●'} · 🔋${s.bat}%</span></div><div class="scr"><div class="steps">${STEPS.map((x,i)=>`<i class="${i<P.step?'d':i===P.step?'c':''}" title="${x}"></i>`).join('')}</div><div id="ps">${posScreen()}</div></div></div>
+ <div class="grid" style="align-content:start"><div class="card"><h3>Connected hardware</h3>${[['Android rugged POS','4G / Wi-Fi · battery '+s.bat+'%',1],['IRIS scanner','STQC certified · dual eye',1],['Fingerprint sensor','L1 registered device',1],['Bluetooth IoT scale','SC-001 · calibrated 02 Dec',1],['Thermal printer','58 mm · paper OK',1]].map(([a,b,o])=>`<div class="dev"><span class="dot ${o?'ok':'bad'}" style="margin:0"></span><div><b>${a}</b><div class="note">${b}</div></div></div>`).join('')}</div>
+ <div class="card"><h3>Network</h3><label class="mem" style="font-weight:500"><input type="checkbox" id="offt" ${P.offline?'checked':''}> Simulate no network (rural mode)</label><p class="note" style="margin-bottom:0">Offline transactions are encrypted on the device and auto-synced. Queue on this POS: <b>${s.q}</b></p></div>
+ <div class="card"><h3>Flow</h3><div class="list">${STEPS.map((x,i)=>`<div class="li" style="padding:6px 0"><span class="dot ${i<P.step?'ok':''}" style="margin-top:8px"></span>${i+1}. ${x}</div>`).join('')}</div></div></div></div>`};
+
+R.warehouse=()=>`<div class="grid g3">${S.godowns.map(g=>{const used=Object.values(g.st).reduce((a,b)=>a+b,0);return `<div class="card"><div class="row"><h2>${g.n}</h2><span class="sp note">${g.id}</span></div><p class="note" style="margin:4px 0 12px">${g.ty} · capacity ${num(g.cap)} MT</p>${bar(used/g.cap*100,'y')}<p class="note">${num(used)} MT stored · ${Math.round(used/g.cap*100)}% full</p>
+ <table><tbody>${Object.entries(g.st).map(([c,q])=>`<tr><td>${C[c].n}</td><td class="n">${num(q)} MT</td></tr>`).join('')}<tr><td>Palm oil</td><td class="n">${num(g.oil)} pkts</td></tr></tbody></table>
+ <div class="row" style="margin-top:12px;font-size:14px"><span>${g.t}°C</span><span>${g.h>65?tag('RH '+g.h+'%','bad'):'RH '+g.h+'%'}</span><span>${g.m>13?tag('Moisture '+g.m+'%','warn'):'Moisture '+g.m+'%'}</span><span class="note">Oldest batch ${g.fifo} days (FIFO)</span></div></div>`}).join('')}</div>
+ <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Inbound goods receipts</h2><div class="scroll"><table class="stack"><thead><tr><th>GRN</th><th>Source → godown</th><th class="n">Qty</th><th>Quality check</th><th></th></tr></thead><tbody>${S.grn.map(r=>`<tr><td><b>${r.id}</b></td><td>${r.src} → ${r.to}</td><td class="n">${C[r.c].n} ${num(r.q)} MT</td><td>${r.qc}</td><td>${r.s==='Accepted'?tag('Accepted','ok'):B('grn','Accept GRN',r.id,'g')}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h2>Plan a dispatch to a fair price shop</h2><form class="f" id="dform"><label>From godown<select id="dg">${S.godowns.map(g=>`<option value="${g.id}">${g.n}</option>`).join('')}</select></label><label>To shop<select id="ds">${S.shops.map(s=>`<option value="${s.id}">${s.id} · ${s.n} (${cover(s).toFixed(1)} d cover)</option>`).join('')}</select></label><label>Commodity<select id="dc">${['rice','wheat','sugar','dal'].map(c=>`<option value="${c}">${C[c].n}</option>`).join('')}</select></label><label>Quantity (kg)<input id="dq" type="number" value="1500" min="50" step="50"></label><div class="w row">${B('dispatch','Create dispatch & assign truck','','p')}<span class="note">Generates release order, truck, driver, e-lock seal and GPS trip.</span></div></form></div></div>${SAMPLE}`;
+
+R.distribution=()=>{const cnt=s=>S.trucks.filter(t=>t.st===s).length;
+ return `<div class="ks">${kpi('Release orders this month','148')}${kpi('In transit',cnt('In transit'),'',cnt('In transit')?'hl':'')}${kpi('Arrived, awaiting ack',cnt('Arrived'))}${kpi('Acknowledged',cnt('Acknowledged'),'Weighed at FPS')}${kpi('Route deviations',S.trucks.filter(t=>t.dev&&t.st==='In transit').length,'GPS geofence')}</div>
+ <div class="grid g2">${S.trucks.map(t=>`<div class="card"><div class="row"><h2>${t.id}</h2>${t.st==='Acknowledged'?tag('Acknowledged','ok'):t.st==='Arrived'?tag('Arrived','y'):t.dev?tag('Route deviation','bad'):tag('In transit','warn')}<span class="sp note">Driver ${t.drv}</span></div>
+ <p style="margin:10px 0 6px"><b>${t.from}</b> → <b>${t.to}</b> · ${esc(shop(t.to).n)}</p><p class="note" style="margin:0 0 10px">${loadTxt(t.load)}</p>
+ ${bar(t.p,t.dev&&t.st==='In transit'?'r':t.p>=100?'o':'y')}<div class="row note" style="margin-top:6px"><span>${t.p>=100?'At destination':`${Math.round(t.p)}% of route · ETA ${Math.max(3,Math.round((100-t.p)*0.8))} min`}</span><span class="sp">${t.seal}</span></div>
+ ${t.st==='Arrived'?`<div class="row" style="margin-top:12px">${B('ack','Acknowledge on FPS scale',t.id,'p')}<span class="note">Dealer weighs bags; shortage is auto-flagged.</span></div>`:''}${t.rcv?`<p style="margin:10px 0 0">Received ${t.rcv}</p>`:''}</div>`).join('')}</div>
+ <div class="card" style="margin-top:16px"><h2>Doorstep delivery</h2><p style="margin-top:0">Beneficiaries aged 80+ or with disabilities get ration delivered by the FPS; delivery is authenticated at the door with the same IRIS device.</p><table class="stack"><thead><tr><th>Card</th><th>Shop</th><th>Slot</th><th>Status</th></tr></thead><tbody><tr><td>RC-1102-7781</td><td>FPS-001</td><td>Today 4–6 pm</td><td>${tag('Out for delivery','warn')}</td></tr><tr><td>RC-6630-2201</td><td>FPS-006</td><td>Today 11 am</td><td>${tag('Delivered · IRIS ok','ok')}</td></tr></tbody></table></div>${SAMPLE}`};
+
+R.stock=()=>{const list=role==='dealer'?S.shops.filter(s=>s.id==='FPS-001'):S.shops;
+ return `<div class="row" style="margin-bottom:12px"><p class="note" style="margin:0">Auto-indent rule: raise replenishment when any grain falls below 5 days of cover. ${role==='dealer'?'You see your own shop only.':''}</p><span class="sp">${B('autoindent','Run auto-indent now','','p')}</span></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Shop</th>${CK.map(c=>`<th class="n">${C[c].n} (${C[c].u})</th>`).join('')}<th class="n">Cover</th><th></th></tr></thead><tbody>${list.map(s=>{const cv=cover(s);return `<tr><td><b>${s.id}</b><div class="note">${esc(s.n)}</div></td>${CK.map(c=>{const low=c!=='oil'&&s.st[c]/s.daily[c]<5;return `<td class="n" style="${low?'color:var(--bad);font-weight:600':''}">${num(s.st[c])}</td>`}).join('')}<td class="n">${cv<5?tag(cv.toFixed(1)+' d','bad'):cv.toFixed(1)+' d'}</td><td>${cv<5?B('indent','Raise indent',s.id,'g'):''}</td></tr>`}).join('')}</tbody></table></div><p class="note">Closing balance = opening + received from godown (weighed) − issued at POS (weighed). Updates with every transaction.</p></div>
+ <div class="card" style="margin-top:16px"><h2>Indents</h2><table class="stack"><thead><tr><th>Indent</th><th>Shop</th><th>Item</th><th class="n">Qty</th><th>Raised by</th><th>Status</th></tr></thead><tbody>${S.indents.map(i=>`<tr><td><b>${i.id}</b></td><td>${i.shop}</td><td>${C[i.c].n}</td><td class="n">${num(i.q)} kg</td><td>${i.by}</td><td>${i.s==='Dispatched'?tag(i.s,'ok'):tag(i.s,'warn')}</td></tr>`).join('')}</tbody></table></div>${SAMPLE}`};
+
+R.collections=()=>{const c=S.col,tot=c.upi+c.aeps+c.card+c.cash,mine=role==='dealer';
+ const rows=S.shops.filter(s=>!mine||s.id==='FPS-001').map((s,i)=>{const f=s.served*7.6;const u=Math.round(f*.62),a=Math.round(f*.3),k=Math.round(f*.07),x=s.id==='FPS-003'?960:s.id==='FPS-005'?490:0;const pos=u+a+k+x;const diff=s.id==='FPS-006'?95:0;return{s,u,a,k,x,pos,diff}});
+ return `<div class="ks">${kpi('Collected today',inr(tot),'','hl')}${kpi('Digital share',((1-c.cash/tot)*100).toFixed(2)+'%','Target 100%')}${kpi('Cash exceptions',inr(c.cash),S.cashx.length+' cases, all logged')}${kpi('Pending settlement',inr(S.settle.filter(x=>x.s==='Pending').reduce((a,b)=>a+b.amt,0)))}${kpi('Dealer commission (month)',inr(184200),'₹ per quintal, auto-paid')}</div>
+ <div class="grid g2"><div class="card"><h2>Collection by mode</h2>${[['UPI dynamic QR',c.upi],['AEPS / Aadhaar Pay',c.aeps],['RuPay / debit card',c.card],['Cash (exception only)',c.cash]].map(([n,v],i)=>`<div style="margin-bottom:12px"><div class="row"><span>${n}</span><b class="sp">${inr(v)} · ${(v/tot*100).toFixed(1)}%</b></div>${bar(v/tot*100,i===3?'r':i===0?'y':'')}</div>`).join('')}<p class="note">No end-of-day cash counting: every digital payment carries the POS transaction ID, so it matches itself to the sale.</p></div>
+ <div class="card"><h2>Settlement to escrow</h2><p class="note" style="margin-top:0">Civil Supplies escrow a/c ••••8820 via Paydiya PG · T+0 batches at 14:00 and 18:00</p><table><tbody>${S.settle.map(x=>`<tr><td><b>${x.id}</b><div class="note">${x.t}</div></td><td class="n">${inr(x.amt)}</td><td>${x.s==='Credited'?tag('Credited','ok'):tag('Pending','warn')}</td></tr>`).join('')}</tbody></table><div class="row" style="margin-top:12px">${B('settle','Run settlement now','','p')}</div></div></div>
+ <div class="card" style="margin-top:16px"><h2>Automatic reconciliation</h2><div class="scroll"><table class="stack"><thead><tr><th>Shop</th><th class="n">POS sales</th><th class="n">UPI</th><th class="n">AEPS</th><th class="n">Card</th><th class="n">Cash</th><th>Match</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r.s.id}</b></td><td class="n">${inr(r.pos+r.diff)}</td><td class="n">${inr(r.u)}</td><td class="n">${inr(r.a)}</td><td class="n">${inr(r.k)}</td><td class="n">${r.x?inr(r.x):'—'}</td><td>${r.diff?tag('Short '+inr(r.diff),'bad'):tag('Matched','ok')}</td></tr>`).join('')}</tbody></table></div>${rows.some(r=>r.diff)?'<p class="note">FPS-006: one UPI payment pending bank confirmation — auto-retries, then raises a grievance-linked refund if it fails.</p>':''}</div>
+ <div class="card" style="margin-top:16px"><h2>Cash-exception register</h2><p style="margin-top:0">Cash is accepted only when every digital mode fails. The POS records the reason, prints a cash receipt, and the dealer must deposit within 24 hours with proof.</p><table class="stack"><thead><tr><th>Shop</th><th class="n">Amount</th><th>Reason</th><th>Deposit</th><th></th></tr></thead><tbody>${S.cashx.map((x,i)=>`<tr><td>${x.shop}</td><td class="n">${inr(x.amt)}</td><td>${x.why}</td><td>${x.s==='Deposit verified'?tag(x.s,'ok'):tag(x.s,'warn')}</td><td>${x.s!=='Deposit verified'?B('cashok','Verify deposit',i,'g'):''}</td></tr>`).join('')}</tbody></table></div>${SAMPLE}`};
+
+R.dealer=()=>{const s=shop('FPS-001');const tr=S.trucks.find(t=>t.to==='FPS-001'&&t.st!=='Acknowledged')||null;
+ const tabs=[['home','Home'],['recv','Receive'],['indent','Indent'],['earn','Earnings'],['help','Help']];
+ const body={home:`<div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><div class="tile"><b>${s.served}</b>Served today</div><div class="tile"><b>${Math.round(s.served/s.cards*100)}%</b>of ${s.cards} cards</div><div class="tile"><b>${inr(Math.round(s.served*7.6))}</b>Collected</div><div class="tile"><b>${s.q}</b>Offline queue</div></div><b>Stock</b>${['rice','wheat','sugar','dal'].map(c=>`<div><div class="row" style="font-size:14px"><span>${C[c].n}</span><span class="sp">${num(s.st[c])} kg</span></div>${bar(s.st[c]/(s.daily[c]*20)*100,s.st[c]/s.daily[c]<5?'r':'')}</div>`).join('')}<div class="tile" style="font-size:14px">Shop hours today 8 am – 12 pm, 4 pm – 8 pm. Attendance marked by IRIS at 7:52 am.</div>`,
+ recv:tr?`<div class="tile"><b>${tr.id}</b>${loadTxt(tr.load)}<br>From ${tr.from} · ${tr.st}${tr.st==='In transit'?' · '+Math.round(tr.p)+'%':''}</div>${tr.st==='Arrived'?B('ack','Weigh & acknowledge',tr.id,'p'):'<p class="note">You can acknowledge once the truck arrives and the e-lock opens with your OTP.</p>'}`:`<div class="tile">No truck on the way. Last receipt: TRK-02 · 1,797 kg rice of 1,800 kg.</div>`,
+ indent:`<p style="margin:0">Suggested from your sales trend:</p>${['rice','wheat','sugar','dal'].map(c=>`<div class="row" style="font-size:15px"><span>${C[c].n}</span><span class="sp">${num(s.daily[c]*15)} kg</span></div>`).join('')}${B('indent','Send indent','FPS-001','p')}`,
+ earn:`<div class="tile"><b>${inr(31840)}</b>Commission this month</div><div class="tile" style="font-size:14px">Rate ₹ per quintal issued · paid to your bank every Friday from escrow. Next payout ${inr(7420)}.</div><div class="tile"><b>₹0</b>Cash to deposit</div>`,
+ help:`<p style="margin:0">Raise an issue with the department</p><select id="dcat"><option>Short supply from godown</option><option>POS / scanner fault</option><option>Scale not syncing</option><option>Payment not settled</option></select><textarea id="dtxt" rows="3" placeholder="Describe the problem"></textarea>${B('lodge','Submit','dealer','p')}<p class="note">Or call the dealer desk 1967 (option 4).</p>`}[D.tab];
+ return `<div class="grid g2" style="align-items:start"><div class="ph"><div class="in"><div class="hd"><span style="font-size:13px">FPS-001 · K. Srinivasa Rao</span><b>${tabs.find(t=>t[0]===D.tab)[1]}</b></div><div class="bd">${body}</div><div class="nv">${tabs.map(([k,n])=>`<button class="${D.tab===k?'on':''}" data-act="dtab" data-arg="${k}">${n}</button>`).join('')}</div></div></div>
+ <div class="card"><h2>What the dealer app does</h2><div class="list">${[['Daily sales & footfall','Live count, collection and offline queue for the shop.'],['Stock receipt','Truck tracking, e-lock OTP and weighed acknowledgement of every delivery.'],['Smart indents','Suggested quantities from sales trend; one tap to send.'],['Earnings','Commission per quintal, auto-paid from escrow — no cash to handle.'],['Attendance','Dealer marks opening by IRIS; closures raise alerts.'],['Help desk','Raise issues with the department and track them.']].map(([a,b])=>`<div class="li"><span class="dot ok"></span><div><b>${a}</b><div class="note">${b}</div></div></div>`).join('')}</div><p class="note">Tap the tabs at the bottom of the phone.</p></div></div>`};
+
+const LV=['','L1 · Mandal supply officer','L2 · District grievance redressal officer','L3 · State food commission'];
+R.grievances=()=>{const mine=role==='ben'?S.griev.filter(g=>g.card==='RC-2847-1190'||g.mine):S.griev;const g=S.griev.find(x=>x.id===S.sel);
+ const open=S.griev.filter(x=>x.s!=='Resolved');
+ return `${role==='ben'?'':`<div class="ks">${kpi('Open',open.length,'','hl')}${kpi('Within SLA',open.filter(x=>x.age<=72).length,'72-hour target')}${kpi('Past SLA',open.filter(x=>x.age>72).length,'Auto-escalated')}${kpi('Avg. resolution','31 h')}</div>`}
+ <div class="grid g2" style="align-items:start"><div class="card"><h2>${role==='ben'?'My complaints':'Complaints'}</h2>${mine.length?`<div class="list">${mine.map(x=>`<div class="li" style="cursor:pointer;${x.id===S.sel?'background:var(--pl);margin:0 -8px;padding-inline:8px':''}" data-act="gsel" data-arg="${x.id}"><span class="dot ${x.s==='Resolved'?'ok':x.age>72?'bad':'warn'}"></span><div style="flex:1"><div class="row"><b>${x.id}</b><span class="note">${x.ch}</span><span class="sp">${x.s==='Resolved'?tag('Resolved','ok'):x.age>72?tag(x.age+' h · past SLA','bad'):tag(x.age+' h','warn')}</span></div>${esc(x.cat)} · ${x.shop}</div></div>`).join('')}</div>`:'<p class="note">No complaints yet.</p>'}</div>
+ ${g&&mine.includes(g)?`<div class="card"><div class="row"><h2>${g.id}</h2><span class="sp">${tag(g.s,g.s==='Resolved'?'ok':'warn')}</span></div><p><b>${esc(g.cat)}</b> · ${g.shop} · card ${g.card}<br>${esc(g.txt)}</p><p class="note">Via ${g.ch} · now at ${LV[g.lvl]}</p>
+ <div class="list">${LV.slice(1).map((l,i)=>`<div class="li" style="padding:6px 0"><span class="dot ${i+1<g.lvl||g.s==='Resolved'&&i+1<=g.lvl?'ok':i+1===g.lvl?'warn':''}" style="margin-top:8px"></span>${l}${i+1===g.lvl&&g.s!=='Resolved'?' · current':''}</div>`).join('')}</div>
+ ${g.s!=='Resolved'&&role!=='ben'?`<div class="row" style="margin-top:12px">${B('res','Resolve',g.id,'p')}${g.lvl<3?B('esc','Escalate',g.id,'g'):''}</div>`:''}</div>`:'<div class="card note">Select a complaint to see its trail.</div>'}</div>
+ <div class="card" style="margin-top:16px"><h2>Lodge a grievance</h2><form class="f" id="gform"><label>Channel<select id="gch"><option>1967 helpline</option><option>WhatsApp</option><option>App</option><option>POS kiosk</option><option>Walk-in</option></select></label><label>Ration card<input id="gcard" value="${role==='cit'?'RC-2847-1190':''}" placeholder="RC-…"></label><label>Category<select id="gcat"><option>Short weight</option><option>Denied ration</option><option>Shop closed in working hours</option><option>Authentication failure</option><option>Payment issue</option><option>Dealer behaviour</option></select></label><label>Shop<select id="gshop">${S.shops.map(s=>`<option>${s.id}</option>`).join('')}</select></label><label class="w">What happened<textarea id="gtxt" rows="3"></textarea></label><div class="w">${B('lodge','Submit grievance','','p')}</div></form><p class="note">Every complaint gets an ID by SMS, a 72-hour SLA and automatic escalation L1 → L2 → L3 if unresolved.</p></div>${SAMPLE}`};
+
+const feed=()=>S.live.slice(0,12).map(x=>`<div class="li" style="padding:7px 0"><span class="dot ${x.f?'bad':'ok'}"></span><div style="flex:1"><div class="row"><b>${x.shop}</b><span class="note">${x.t}</span><span class="sp">${inr(x.amt)} · ${x.m}</span></div><span class="note">${x.auth} · ${x.kg} kg${x.f?' · '+x.f:''}</span></div></div>`).join('')||'<p class="note">Waiting for transactions…</p>';
+R.monitoring=()=>{const q=S.shops.reduce((a,s)=>a+s.q,0);
+ return `<div class="grid g2" style="align-items:start"><div class="card"><div class="row"><h2>Live transactions</h2><span class="sp">${tag('Live','y')}</span></div><div class="list" id="feed">${feed()}</div></div>
+ <div class="card"><h2>Anomalies detected</h2><div class="list">${[['bad','3 short-weight readings in 1 hour','FPS-003 · scale log'],['bad','Route deviation 4.2 km','TRK-15 · GPS geofence'],['warn','Sales outside shop hours','FPS-005 · 9:41 pm, 2 txns'],['warn','Same card attempted at 2 shops','RC-4410-2093 · portability check'],['warn','Fingerprint failure rate 18%','FPS-004 · iris scanner offline']].map(([s,t,m])=>`<div class="li"><span class="dot ${s}"></span><div style="flex:1">${t}<div class="note">${m}</div></div>${B('assign','Assign inspection',t,'g')}</div>`).join('')}</div></div></div>
+ <div class="card" style="margin-top:16px"><div class="row"><h2>Device health & sync</h2><span class="sp note">Offline queue: <b>${q}</b> txns</span>${B('sync','Force sync','','g')}</div><div class="scroll"><table class="stack"><thead><tr><th>Shop</th><th>Network</th><th class="n">Battery</th><th>IRIS</th><th>Scale</th><th>Printer</th><th>Last sync</th></tr></thead><tbody>${S.shops.map(s=>{const o=(v,a='OK',b='Fault')=>v?tag(a,'ok'):tag(b,'bad');return `<tr><td><b>${s.id}</b></td><td>${o(s.on,'Online','Offline')}</td><td class="n">${s.bat}%</td><td>${o(s.iris)}</td><td>${o(s.scale)}</td><td>${o(s.prn,'OK','Paper out')}</td><td>${s.sync}${s.q?' · '+s.q+' queued':''}</td></tr>`}).join('')}</tbody></table></div></div>${SAMPLE}`};
+
+const lvl=(r,v)=>!ROLES[r].v.includes(v)?'—':r==='admin'?'Full':r==='dealer'?(['dealer','pos'].includes(v)?'Operate':'Own shop'):r==='cit'?'Assist':r==='mandal'?'Mandal':r==='dso'?'District':r==='fin'&&v!=='collections'?'View':r==='state'&&v==='access'?'Audit view':['wh','trans'].includes(r)&&v==='stock'?'View':'Full';
+R.access=()=>`<div class="card"><h2>Permission matrix</h2><p class="note" style="margin-top:0">Menus, data rows and buttons are filtered by role on the server. Switch “Demo role” at the top to try each role.</p><div class="scroll"><table><thead><tr><th>Role</th>${VIEWS.map(v=>`<th style="min-width:80px">${v.n}</th>`).join('')}</tr></thead><tbody>${Object.entries(ROLES).map(([k,r])=>`<tr style="${k===role?'background:var(--pl)':''}"><td><b>${r.n}</b><div class="note">${r.who}</div></td>${VIEWS.map(v=>{const l=lvl(k,v.id);return `<td style="font-size:13px;${l==='—'?'color:var(--mute)':'font-weight:600'}">${l}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>
+ <div class="grid g2" style="margin-top:16px;align-items:start"><div class="card"><h2>Security controls</h2><div class="list">${[['Login','Officials: password + OTP; dealers: IRIS on POS; beneficiaries: OTP to registered mobile'],['Aadhaar handling','Auth via licensed AUA/KUA; Aadhaar numbers kept in a separate encrypted vault, shown masked'],['Encryption','TLS 1.3 in transit, AES-256 at rest; POS offline queue encrypted on device'],['Sessions','15-minute idle timeout, device binding for POS terminals'],['Segregation','Dealers see only their shop; districts see only their district; finance cannot change stock'],['Hosting','Data kept in India, aligned with DPDP Act 2023 and CERT-In logging rules']].map(([a,b])=>`<div class="li"><span class="dot ok"></span><div><b>${a}</b><div class="note">${b}</div></div></div>`).join('')}</div></div>
+ <div class="card"><h2>Audit trail</h2><p class="note" style="margin-top:0">Append-only and hash-chained. Actions you take in this demo appear here.</p><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Source</th></tr></thead><tbody>${S.audit.slice(0,14).map(a=>`<tr><td>${a.t}</td><td>${esc(a.u)}</td><td>${esc(a.a)}</td><td class="note">${a.ip}</td></tr>`).join('')}</tbody></table></div></div></div>${SAMPLE}`;
+
+R.citizen=()=>{const s=shop('FPS-001');return `<div class="grid g2" style="align-items:start"><div class="card" style="background:var(--acc);color:#fff;border-color:var(--acc)"><p style="margin:0;font-size:14px">Ration card</p><h2 style="font-size:30px;margin:4px 0">${CARD.no}</h2><p style="margin:0">${CARD.ty} · ${CARD.mem.length} members · ${CARD.fps}, Ward 12</p><p style="margin:10px 0 0;font-size:14px">${CARD.mem.map(m=>m[0]).join(' · ')}</p></div>
+ <div class="card"><h2>December entitlement</h2><table><tbody>${CK.map(c=>`<tr><td>${C[c].n}</td><td class="n">${CARD.ent[c]} ${C[c].u}</td><td class="n">${C[c].p?inr(C[c].p*CARD.ent[c]):'Free'}</td></tr>`).join('')}</tbody></table><p>${P.done?tag('Collected today','ok'):tag('Not yet collected','warn')} · you can collect at any shop under One Nation One Ration Card.</p></div></div>
+ <div class="grid g2" style="margin-top:16px;align-items:start"><div class="card"><h2>Stock at your shop now</h2>${['rice','wheat','sugar','dal'].map(c=>`<div style="margin-bottom:10px"><div class="row"><span>${C[c].n}</span><span class="sp">${s.st[c]/s.daily[c]>3?tag('Available','ok'):tag('Low','warn')}</span></div></div>`).join('')}<p class="note">Open 8 am – 12 pm, 4 pm – 8 pm · Dealer K. Srinivasa Rao</p></div>
+ <div class="card"><h2>History</h2><table class="stack"><thead><tr><th>Month</th><th>Collected by</th><th>Paid</th><th>Auth</th></tr></thead><tbody>${P.done?`<tr><td>Dec</td><td>${esc(CARD.mem[P.mem][0])}</td><td>${inr(P.doneAmt)} · ${P.paid.mode}</td><td>${P.auth.toUpperCase()}</td></tr>`:''}<tr><td>Nov</td><td>Lakshmi Devi</td><td>${inr(242.5)} · AEPS</td><td>IRIS</td></tr><tr><td>Oct</td><td>Ramesh</td><td>${inr(242.5)} · UPI</td><td>Fingerprint</td></tr></tbody></table><p class="note">Wrong entry? Go to Grievances or call 1967.</p></div></div>${SAMPLE}`};
+
+
+S.cards=[['RC-2847-1190','Lakshmi Devi','PHH',4,'FPS-001','4 of 4','Linked','Active'],['RC-2847-1203','Ch. Ravi Kumar','AAY',3,'FPS-001','3 of 3','Linked','Active'],['RC-2847-1355','B. Padmavathi','PHH',5,'FPS-001','4 of 5','Linked','eKYC pending'],['RC-3311-0425','G. Suresh','PHH',2,'FPS-003','2 of 2','Not linked','Active'],['RC-1872-6650','N. Anjali','AAY',6,'FPS-005','6 of 6','Linked','Active'],['RC-5520-1194','T. Ramulu','PHH',3,'FPS-004','3 of 3','Linked','Active'],['RC-9001-7731','D. Madhavi','PHH',4,'FPS-006','4 of 4','Linked','Active'],['RC-4410-2093','K. Naresh','PHH',1,'FPS-002','1 of 1','Linked','Under review']];
+const scope=sid=>role==='dealer'?sid==='FPS-001':role==='mandal'?sid==='FPS-001':role==='dso'?['FPS-001','FPS-002'].includes(sid):true;
+R.registry=()=>{const rows=S.cards.filter(c=>scope(c[4]));return `<div class="ks">${kpi('Cards in scope',rows.length,'','hl')}${kpi('Members',rows.reduce((a,c)=>a+c[3],0))}${kpi('Aadhaar seeding','97.8%','Members seeded, sample')}${kpi('Mobile linked',Math.round(rows.filter(c=>c[6]==='Linked').length/rows.length*100)+'%','For SMS / WhatsApp receipts')}</div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Card</th><th>Head of family</th><th>Type</th><th class="n">Members</th><th>FPS</th><th>Aadhaar seeded</th><th>Mobile</th><th>Status</th></tr></thead><tbody>${rows.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td class="n">${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td><td>${c[6]==='Linked'?'••••'+String(3000+c[3]*7).slice(-4):tag('Not linked','warn')}</td><td>${c[7]==='Active'?tag('Active','ok'):tag(c[7],'warn')}</td></tr>`).join('')}</tbody></table></div><p class="note">Aadhaar numbers are never shown; officials see masked values only. ${role==='dealer'||role==='mandal'?'Your role sees FPS-001 only.':role==='dso'?'District scope: NTR shops only.':''} Portable (ONORC) cards can still collect at any shop.</p></div>${SAMPLE}`};
+let RS='all';
+R.register=()=>{const rows=S.live.filter(x=>scope(x.shop)&&(RS==='all'||x.shop===RS));const tot=rows.reduce((a,x)=>a+x.amt,0);return `<div class="row" style="margin-bottom:12px"><label style="flex:0 1 280px">Shop<select id="rsel"><option value="all">All shops in scope</option>${S.shops.filter(s=>scope(s.id)).map(s=>`<option value="${s.id}" ${RS===s.id?'selected':''}>${s.id} · ${esc(s.n)}</option>`).join('')}</select></label><span class="sp note">${rows.length} transactions · ${inr(tot)} · updates live</span></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Txn</th><th>Shop</th><th>Authentication</th><th class="n">Weighed</th><th class="n">Amount</th><th>Mode</th><th>Status</th></tr></thead><tbody id="regb">${regRows(rows)}</tbody></table></div><p class="note">Each row carries the auth reference, scale reading and payment RRN, so any receipt can be traced end to end.</p></div>${SAMPLE}`};
+const regRows=rows=>rows.slice(0,40).map(x=>`<tr><td>${x.t}</td><td>${x.id}</td><td>${x.shop}</td><td>${x.auth}${x.f?' '+tag(x.f,'warn'):''}</td><td class="n">${x.kg} kg</td><td class="n">${inr(x.amt)}</td><td>${x.m}</td><td>${x.q?tag('Queued offline','warn'):tag('Synced','ok')}</td></tr>`).join('');
+/* ---------- shell ---------- */
+const roleSel=$('#role');roleSel.innerHTML=Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${r.n}</option>`).join('');
+try{const r=localStorage.getItem('pds-role');if(ROLES[r])role=r}catch(e){}
+roleSel.value=role;
+function render(){
+ $('#who').textContent=ROLES[role].who;
+ $('#nav').innerHTML=VIEWS.filter(v=>ROLES[role].v.includes(v.id)).map(v=>`<a href="#${v.id}" class="${v.id===view?'on':''}">${v.n}</a>`).join('')+'<div class="rst">Proof of concept · sample records only<button data-act="reset">Reset demo data</button></div>';
+ const V=VIEWS.find(v=>v.id===view);
+ main.innerHTML=`<div class="vh"><h1>${V.n}</h1><p>${V.d}</p></div>`+R[view]();
+}
+function go(){const h=location.hash.slice(1);const al=ROLES[role].v;view=al.includes(h)?h:al[0];if(h!==view){try{history.replaceState(null,'','#'+view)}catch(e){}}render();window.scrollTo(0,0)}
+roleSel.addEventListener('change',()=>{role=roleSel.value;try{localStorage.setItem('pds-role',role)}catch(e){}flash('Demo role: '+ROLES[role].n+' — menu filtered to this role');go()});
+window.addEventListener('hashchange',go);
+const rpos=()=>{if(view==='pos')render()};
+
+/* ---------- actions ---------- */
+const A={
+ fetch(){P.fetched=1;rpos()},
+ tostep(a){const n=+a;if(n===2){const r=document.querySelector('input[name=mem]:checked');if(r)P.mem=+r.value;P.ok=null;P.scan=0}if(n===4){P.w={};P.wi=0}if(n===6){P.seed=Math.floor(rnd(1,99999));P.rid='PDS'+Date.now().toString().slice(-9);if(!total()){P.paid={mode:'No payment due',rrn:'—'};commit();P.step=7;return rpos()}}P.step=n;rpos()},
+ dlogin(){P.scan=1;rpos();setTimeout(()=>{P.scan=0;P.step=1;log('Dealer IRIS login at FPS-001 · POS-001');rpos()},1600)},
+ idm(a){P.idm=a;P.fetched=0;rpos()},
+ otp(){P.ok=true;P.auth='otp';P.score='—';P.aref='OTP'+Math.floor(rnd(1e5,9e5));log('Alternative OTP verification used for '+CARD.no+' (all biometrics failed)');rpos()},
+ dispute(){P.w={};P.wi=0;P.step=4;log('Beneficiary disputed quantity on '+CARD.no+' · re-weigh');flash('Dispute logged · items go back on the scale');rpos()},
+ reset(){location.reload()},
+ regshop(){},
+ auth(a){P.auth=a;P.ok=null;rpos()},
+ scan(){P.scan=1;P.ok=null;rpos();setTimeout(()=>{P.scan=0;P.ok=true;P.score=(P.auth==='iris'?rnd(.95,.99):P.auth==='face'?rnd(.91,.97):rnd(.88,.95)).toFixed(2);P.aref='UA'+Math.floor(rnd(1e7,9e7));rpos()},2200)},
+ scanfail(){P.scan=1;rpos();setTimeout(()=>{P.scan=0;P.ok=false;rpos()},1800)},
+ place(a){const items=CK.filter(c=>P.take[c]);const c=items[P.wi];const due=CARD.ent[c];const fin=a==='short'?due-rnd(.3,.45):due+rnd(-.008,.02);P.weighing=1;rpos();
+  const el=()=>$('#sc');let t0=performance.now();const dur=1400;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur);const v=fin*(1-Math.pow(1-k,3))+(k<1?rnd(-.03,.03):0);if(el())el().textContent=Math.max(0,v).toFixed(3);if(k<1)requestAnimationFrame(step);else{P.weighing=0;const ok=Math.abs(fin-due)<=Math.max(.02,due*.005)||fin>due;P.w[c]={v:fin,ok};if(ok)P.wi++;else log(`Short-weight event ${c} ${fin.toFixed(3)}/${due} kg at FPS-001`);rpos()}};requestAnimationFrame(step)},
+ pkt(){const items=CK.filter(c=>P.take[c]);const c=items[P.wi];P.w[c]={v:CARD.ent[c],ok:true};P.wi++;rpos()},
+ pay(a){P.pay=a;rpos()},
+ paid(a){if(P.payBusy)return;P.payBusy=1;const mode={upi:'UPI',aeps:'AEPS',card:'RuPay'}[a||P.pay]||'UPI';const ps=$('#ps');if(ps)ps.insertAdjacentHTML('beforeend','<p class="note"><b>Processing…</b></p>');setTimeout(()=>{P.payBusy=0;P.paid={mode,rrn:String(Math.floor(rnd(1e11,9e11)))};commit();P.step=7;rpos()},1300)},
+ next(){Object.assign(P,{step:1,mem:0,auth:'iris',scan:0,ok:null,w:{},wi:0,paid:null,fetched:0,take:{rice:1,wheat:1,sugar:1,dal:1,oil:1}});rpos()},
+ grn(id){const g=S.grn.find(x=>x.id===id);g.s='Accepted';const w=S.godowns.find(x=>x.id===g.to);w.st[g.c]+=g.q;log(`Accepted ${id} · ${C[g.c].n} ${g.q} MT into ${g.to}`);flash(`${id} accepted — ${g.q} MT added to ${g.to}`);render()},
+ dispatch(){const g=$('#dg').value,s=$('#ds').value,c=$('#dc').value,q=Math.max(50,+$('#dq').value||0);const id='TRK-'+Math.floor(rnd(20,99));const gd=S.godowns.find(x=>x.id===g);gd.st[c]=Math.max(0,gd.st[c]-q/1000);
+  S.trucks.unshift({id,from:g,to:s,load:{[c]:q},p:2,st:'In transit',seal:'E-lock sealed',dev:0,drv:pick(['T. Naidu','B. Yadav','C. Joseph','F. Ali'])});log(`Created dispatch ${id} ${g} → ${s} · ${C[c].n} ${q} kg`);flash(`${id} dispatched to ${s}. Track it in Distribution.`);render()},
+ ack(id){const t=S.trucks.find(x=>x.id===id);const s=shop(t.to);const parts=Object.entries(t.load).map(([c,q])=>{const r=Math.round(q*(1-rnd(0,.004)));s.st[c]+=r;return `${num(r)} of ${num(q)} kg ${C[c].n.toLowerCase()}`});t.st='Acknowledged';t.seal='Opened at FPS';t.rcv=parts.join(', ')+' (weighed)';log(`Acknowledged ${id} at ${t.to} · ${t.rcv}`);flash(`${id} received at ${t.to}. Stock updated.`);render()},
+ indent(id){const s=shop(id);const c=['rice','wheat','sugar','dal'].sort((a,b)=>s.st[a]/s.daily[a]-s.st[b]/s.daily[b])[0];const iid='IND-'+Math.floor(rnd(3400,3999));S.indents.unshift({id:iid,shop:id,c,q:s.daily[c]*15,s:'Raised',by:ROLES[role].n});log(`Raised ${iid} for ${id} · ${C[c].n}`);flash(`${iid} raised for ${id} — goes to warehouse for dispatch`);render()},
+ autoindent(){let n=0;S.shops.forEach(s=>['rice','wheat','sugar','dal'].forEach(c=>{if(s.st[c]/s.daily[c]<5&&!S.indents.some(i=>i.shop===s.id&&i.c===c)){S.indents.unshift({id:'IND-'+Math.floor(rnd(3400,3999)),shop:s.id,c,q:s.daily[c]*15,s:'Raised',by:'Auto'});n++}}));log(`Ran auto-indent · ${n} indents`);flash(n?`${n} indents raised automatically`:'No new indents needed');render()},
+ settle(){const p=S.settle.find(x=>x.s==='Pending');if(p){p.s='Credited';p.t=tm()}S.settle.push({id:'STL-'+(1200+S.settle.length+1),amt:Math.round(rnd(8000,30000)),s:'Pending',t:'Next: 18:00'});log('Ran settlement '+(p?p.id:''));flash('Settlement credited to escrow');render()},
+ cashok(i){S.cashx[+i].s='Deposit verified';log(`Verified cash deposit · ${S.cashx[+i].shop}`);render()},
+ dtab(a){D.tab=a;render()},
+ gsel(id){S.sel=id;render()},
+ esc(id){const g=S.griev.find(x=>x.id===id);g.lvl=Math.min(3,g.lvl+1);g.s='Escalated';log(`Escalated ${id} to ${LV[g.lvl]}`);render()},
+ res(id){const g=S.griev.find(x=>x.id===id);g.s='Resolved';log(`Resolved ${id}`);flash(`${id} resolved — beneficiary notified by SMS`);render()},
+ lodge(a){const d=a==='dealer';const txt=d?$('#dtxt').value:$('#gtxt').value;const id='GRV-'+Math.floor(rnd(24200,24999));
+  S.griev.unshift({id,ch:d?'Dealer app':$('#gch').value,cat:d?$('#dcat').value:$('#gcat').value,shop:d?'FPS-001':$('#gshop').value,card:d?'—':($('#gcard').value||'—'),txt:txt||'(no details)',age:0,lvl:1,s:'Open',mine:role==='ben'});S.sel=id;log(`Lodged ${id}`);flash(`${id} registered · SMS sent with tracking ID`);render()},
+ assign(t){log('Assigned inspection: '+t);flash('Inspection assigned to vigilance officer — appears in audit trail')},
+ sync(){S.shops.forEach(s=>{if(s.q){s.q=0;s.on=1;s.sync='just now'}});log('Forced sync of offline queues');flash('Offline queues synced');render()}
+};
+function commit(){const s=shop('FPS-001');CK.filter(c=>P.take[c]).forEach(c=>{s.st[c]=Math.max(0,s.st[c]-(P.w[c]?P.w[c].v:CARD.ent[c]))});s.served++;const amt=total();
+ const k={UPI:'upi',AEPS:'aeps',RuPay:'card'}[P.paid.mode];if(k)S.col[k]+=amt;if(P.offline)s.q++;P.done=1;P.doneAmt=amt;
+ S.live.unshift({id:'TX'+Math.floor(rnd(1e6,9e6)),q:P.offline,shop:'FPS-001',t:tm(),amt,m:P.paid.mode,auth:P.auth.toUpperCase(),kg:CK.filter(c=>P.take[c]&&C[c].w).reduce((a,c)=>a+(P.w[c]?P.w[c].v:0),0).toFixed(1)});
+ log(`Issued ration to ${CARD.no} · ${P.auth.toUpperCase()} · ${inr(amt)} ${P.paid.mode}${P.offline?' · queued offline':''}`)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;if(b.tagName==='BUTTON'&&b.closest('form'))e.preventDefault();if(A[a])A[a](b.dataset.arg)});
+document.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.take){P.take[t.dataset.take]=t.checked?1:0;const el=$('#tot');if(el)el.textContent=inr(total())}if(t.id==='offt'){P.offline=t.checked?1:0;const s=shop('FPS-001');s.on=P.offline?0:1;if(!P.offline&&s.q){flash(`Network back — ${s.q} queued transaction(s) synced`);s.q=0}rpos()}if(t.name==='mem')P.mem=+t.value;if(t.id==='rsel'){RS=t.value;render()}});
+
+/* ---------- live simulation ---------- */
+const mk=()=>{const s=pick(S.shops.filter(x=>x.on));const f=Math.random()<.08?pick(['Short weight re-weighed','Fingerprint failed → IRIS ok']):'';return{id:'TX'+Math.floor(rnd(1e6,9e6)),q:s.on?0:1,shop:s.id,t:tm(),amt:pick([242.5,148,95,175.5,67,13.5]),m:pick(['UPI','UPI','UPI','AEPS','AEPS','RuPay']),auth:pick(['IRIS','IRIS','Fingerprint','Face']),kg:(rnd(5,35)).toFixed(1),f}};
+for(let i=0;i<8;i++)S.live.push(mk());
+setInterval(()=>{const x=mk();S.live.unshift(x);S.live.length=Math.min(S.live.length,40);const sh=shop(x.shop);sh.served++;const k={UPI:'upi',AEPS:'aeps',RuPay:'card'}[x.m];S.col[k]+=x.amt;const hi=new Date().getHours()-7;if(S.hours[hi]!==undefined)S.hours[hi]++;const f=$('#feed');if(f)f.innerHTML=feed();const rb=$('#regb');if(rb)rb.innerHTML=regRows(S.live.filter(y=>scope(y.shop)&&(RS==='all'||y.shop===RS)))},3000);
+setInterval(()=>{let ch=0;S.trucks.forEach(t=>{if(t.st==='In transit'){t.p=Math.min(100,t.p+rnd(3,9));if(t.p>=100){t.st='Arrived';ch=1;S.alerts.unshift({sv:'ok',t:`${t.id} arrived at ${t.to} · awaiting weighed acknowledgement`,m:'Distribution'})}else ch=1}});if(ch&&(view==='distribution'||(view==='dealer'&&D.tab==='recv')))render()},5000);
+
+go();
+}
+</script>
+</body></html>
